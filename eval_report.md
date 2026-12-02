@@ -142,6 +142,22 @@ Same 11 questions, same retriever and prompt rules.
 
 **Trade-off:** Haiku answers were longer (higher output tokens). Acceptable for correctness; could be tightened later with a shorter-answer instruction if cost or brevity matters.
 
+## LLM-as-a-judge results
+
+An LLM-as-a-judge evaluator was configured in LangSmith using Claude Sonnet 5.5.
+
+- Feedback key: `policy_compliance`
+- Type: Boolean (1 = pass, 0 = fail)
+- Prompt includes explicit checks against the policy text for invented restrictions
+- Mapped to `input.question`, `output.answer`, and `referenceOutput.answer`
+
+After prompt tuning:
+- The judge scores the 11-question set in line with human review
+- Phone reimbursement inversion is correctly failed
+- “Non-work hours” and similar cases that match the policy text are correctly passed
+- Claude Sonnet was more pedantic on edge wording and required additional instructions to stay consistent; Haiku was more stable for this binary policy check
+
+The automated judge is used as a supporting signal. Human review remains the final quality gate.
 
 ## Conclusion
 Claude Haiku 5.5 corrected every previously failed case (including the reimbursement inversion and refuse cases). Answers were longer than the 3B model; quality improved at the cost of more output tokens.

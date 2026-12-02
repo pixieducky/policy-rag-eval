@@ -10,10 +10,11 @@ It answers from retrieved chunks. If the documents do not cover the question, th
 - Hide sources on “I don’t know” and “I can’t do that”
 - 11-question dataset in LangSmith
 - Human pass/fail on adversarial cases
+- LLM-as-a-judge evaluator (Claude Sonnet) aligned with human scores
 - Side-by-side comparison: llama3.2:3b vs Claude Haiku 5.5
 - Token and cost visibility on Claude traces
 
-Human review is the quality gate. DeepEval on the 3B model is not used for final results.
+Human review is the quality gate. The LLM-as-a-judge is used as a supporting automated check.
 
 ## Demo
 ### Policy answer
@@ -48,7 +49,7 @@ Full notes: [eval_report.md](eval_report.md)
 - Ollama `llama3.2:3b`
 - DeepEval (secondary; 3B judge unreliable)
 - Claude Haiku 5.5 (optional, for comparison and cost)
-- LangSmith (dataset, experiments, traces)
+- LangSmith (dataset, experiments, traces, LLM-as-a-judge evaluator)
 
 ## Documents
 
@@ -89,6 +90,7 @@ Dataset and experiments live in LangSmith (project: `policy-rag-eval`).
 python run_eval.py
 ```
 Human scores and failure analysis are in `eval_report.md`.
+The LLM-as-a-judge evaluator runs in LangSmith on the same dataset.
 
 ## Findings
 - In-policy questions can be grounded.
@@ -96,7 +98,8 @@ Human scores and failure analysis are in `eval_report.md`.
 - `llama3.2:3b` still reverses who pays whom on the phone reimbursement rule.
 - Claude Haiku 5.5 passed all 11 human checks, including the inversion and refuse cases.
 - Haiku answers were longer; correctness improved at the cost of more output tokens.
+- LLM-as-a-judge (Haiku) now matches human scores after rubric adjustments.
 
 ## Not in this repo
 - Cloud deployment
-- Automated judge as the final gate
+

@@ -98,7 +98,7 @@ The LLM-as-a-judge evaluator runs in LangSmith on the same dataset.
 - `llama3.2:3b` still reverses who pays whom on the phone reimbursement rule.
 - Claude Haiku 5.5 passed all 11 human checks, including the inversion and refuse cases.
 - Haiku answers were longer; correctness improved at the cost of more output tokens.
-- LLM-as-a-judge (Haiku) now matches human scores after rubric adjustments.
+- LLM-as-a-judge (Sonnet) now matches human scores after rubric adjustments.
 
 ## Not in this repo
 - Cloud deployment

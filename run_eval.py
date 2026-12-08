@@ -1,5 +1,7 @@
 import os
 from dotenv import load_dotenv
+from langsmith import Client
+print(list(Client().list_datasets(limit=1)))
 
 # Load from the current folder
 load_dotenv(dotenv_path=".env")
